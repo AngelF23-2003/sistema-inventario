@@ -1,6 +1,7 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h1 class="h3 mb-0">Productos</h1>
     <div class="d-flex gap-2">
+        <?php if (can('reportes.exportar')) { $reporte = 'productos'; require dirname(__DIR__) . '/partials/exportar.php'; } ?>
         <?php if (can('productos.crear')): ?>
             <button class="btn btn-primary" data-accion="nuevo"><i class="bi bi-plus-lg"></i> Nuevo producto</button>
         <?php endif; ?>

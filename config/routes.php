@@ -12,6 +12,7 @@ use App\Controllers\MovimientoController;
 use App\Controllers\PerfilController;
 use App\Controllers\PreferenciasController;
 use App\Controllers\RecuperarPasswordController;
+use App\Controllers\ReporteController;
 use App\Controllers\RolController;
 use App\Controllers\UsuarioController;
 
@@ -71,6 +72,10 @@ $router->get('/api/movimientos', [MovimientoController::class, 'listar'], ['auth
 $router->get('/api/movimientos/{id}', [MovimientoController::class, 'mostrar'], ['auth', 'can:movimientos.ver']);
 $router->post('/api/movimientos', [MovimientoController::class, 'guardar'], ['auth']); // valida el permiso por tipo
 $router->post('/api/movimientos/{id}/cancelar', [MovimientoController::class, 'cancelar'], ['auth', 'can:movimientos.cancelar']);
+
+// Reportes (RF-24) -----------------------------------------------------
+$router->get('/reportes', [ReporteController::class, 'index'], ['auth', 'can:reportes.exportar']);
+$router->get('/reportes/{reporte}/{formato}', [ReporteController::class, 'exportar'], ['auth', 'can:reportes.exportar']);
 
 // Preferencias y cookies ---------------------------------------------
 $router->get('/preferencias', [PreferenciasController::class, 'index'], ['auth']);

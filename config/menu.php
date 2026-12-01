@@ -19,7 +19,7 @@ return [
         ],
     ],
     ['titulo' => 'Movimientos', 'icono' => 'arrow-left-right', 'ruta' => '/movimientos', 'permiso' => 'movimientos.ver', 'listo' => true],
-    ['titulo' => 'Reportes', 'icono' => 'file-earmark-bar-graph', 'ruta' => '/reportes', 'permiso' => 'reportes.exportar', 'listo' => false],
+    ['titulo' => 'Reportes', 'icono' => 'file-earmark-bar-graph', 'ruta' => '/reportes', 'permiso' => 'reportes.exportar', 'listo' => true],
     ['titulo' => 'Archivos', 'icono' => 'folder2-open', 'ruta' => '/archivos', 'permiso' => 'archivos.ver', 'listo' => false],
     [
         'titulo' => 'Administración',

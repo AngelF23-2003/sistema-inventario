@@ -72,6 +72,19 @@ function mostrarErrores(form, errores = {}) {
     });
 }
 
+/**
+ * Botones "Exportar": descargan el reporte con los mismos filtros que hay en pantalla.
+ * Usan el formulario más cercano o, si no hay, el form#filtros de la página.
+ */
+document.addEventListener('click', (e) => {
+    const boton = e.target.closest('[data-exportar]');
+    if (!boton) return;
+    const form = boton.closest('form') ?? document.getElementById('filtros');
+    const filtros = form ? Object.fromEntries(new FormData(form)) : {};
+    const url = `${window.APP_URL}/reportes/${boton.dataset.exportar}/${boton.dataset.formato}?${parametros(filtros)}`;
+    window.location.href = url;
+});
+
 /** Retrasa la ejecución mientras el usuario sigue escribiendo. */
 function debounce(fn, ms = 300) {
     let t;
