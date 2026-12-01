@@ -29,6 +29,18 @@ final class Request
         return is_scalar($value) ? trim((string) $value) : '';
     }
 
+    /** Todos los datos enviados (formulario o JSON). */
+    public static function all(): array
+    {
+        return array_merge(self::json(), $_POST);
+    }
+
+    public static function int(string $key, int $default = 0): int
+    {
+        $value = filter_var(self::input($key), FILTER_VALIDATE_INT);
+        return $value === false ? $default : $value;
+    }
+
     public static function boolean(string $key): bool
     {
         return filter_var(self::input($key, false), FILTER_VALIDATE_BOOLEAN);

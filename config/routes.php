@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Controllers\AlmacenController;
 use App\Controllers\AuthController;
+use App\Controllers\CategoriaController;
+use App\Controllers\ProductoController;
 use App\Controllers\DashboardController;
 use App\Controllers\PerfilController;
 use App\Controllers\PreferenciasController;
@@ -31,6 +34,25 @@ $router->get('/api/estado', [DashboardController::class, 'estado'], ['auth', 'ca
 // Perfil y contraseña -------------------------------------------------
 $router->get('/perfil', [PerfilController::class, 'index'], ['auth']);
 $router->post('/perfil/password', [PerfilController::class, 'cambiarPassword'], ['auth']);
+
+// Catálogos (RF-11 a RF-14) -------------------------------------------
+// "eliminar" desactiva el registro (RN-05), por eso usa el permiso *.eliminar.
+foreach ([
+    'categorias' => CategoriaController::class,
+    'almacenes' => AlmacenController::class,
+    'productos' => ProductoController::class,
+] as $recurso => $controlador) {
+    $router->get("/{$recurso}", [$controlador, 'index'], ['auth', "can:{$recurso}.ver"]);
+    $router->get("/api/{$recurso}", [$controlador, 'listar'], ['auth', "can:{$recurso}.ver"]);
+    if ($recurso === 'productos') {
+        // Debe declararse antes de /api/productos/{id} para que "buscar" no se tome como id.
+        $router->get('/api/productos/buscar', [ProductoController::class, 'buscar'], ['auth', 'can:productos.ver']);
+    }
+    $router->get("/api/{$recurso}/{id}", [$controlador, 'mostrar'], ['auth', "can:{$recurso}.ver"]);
+    $router->post("/api/{$recurso}", [$controlador, 'guardar'], ['auth', "can:{$recurso}.crear"]);
+    $router->post("/api/{$recurso}/{id}", [$controlador, 'actualizar'], ['auth', "can:{$recurso}.editar"]);
+    $router->post("/api/{$recurso}/{id}/estado", [$controlador, 'estado'], ['auth', "can:{$recurso}.eliminar"]);
+}
 
 // Preferencias y cookies ---------------------------------------------
 $router->get('/preferencias', [PreferenciasController::class, 'index'], ['auth']);

@@ -36,6 +36,28 @@ class Controller
         Response::redirect($path);
     }
 
+    /**
+     * Valida los datos; si hay errores responde 422 con el detalle por campo
+     * (el JavaScript los muestra debajo de cada campo del formulario).
+     */
+    protected function validar(array $datos, array $reglas): void
+    {
+        $errores = \App\Helpers\Validator::validar($datos, $reglas);
+        if ($errores) {
+            $this->json(['error' => 'Revisa los datos marcados.', 'errores' => $errores], 422);
+        }
+    }
+
+    /** Página y registros por página de la petición (por defecto, la cookie de preferencias). */
+    protected function paginacion(): array
+    {
+        $porPagina = Request::int('por_pagina', \App\Controllers\PreferenciasController::porPagina());
+        if (!in_array($porPagina, \App\Controllers\PreferenciasController::POR_PAGINA, true)) {
+            $porPagina = \App\Controllers\PreferenciasController::porPagina();
+        }
+        return [max(1, Request::int('pagina', 1)), $porPagina];
+    }
+
     /** Regresa al formulario con un mensaje de error y lo que el usuario escribió. */
     protected function backWithError(string $mensaje, array $old = []): never
     {

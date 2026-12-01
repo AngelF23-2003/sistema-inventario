@@ -26,9 +26,56 @@ async function api(ruta, opciones = {}) {
         window.location.href = `${window.APP_URL}/login`;
     }
     if (!respuesta.ok) {
-        throw new Error(datos.error || `Error ${respuesta.status}`);
+        const error = new Error(datos.error || `Error ${respuesta.status}`);
+        error.datos = datos;
+        error.status = respuesta.status;
+        throw error;
     }
     return datos;
+}
+
+/** Convierte un objeto en parámetros de URL, omitiendo los vacíos. */
+function parametros(objeto) {
+    const p = new URLSearchParams();
+    Object.entries(objeto).forEach(([k, v]) => { if (v !== '' && v !== null && v !== undefined) p.append(k, v); });
+    return p.toString();
+}
+
+/** Formatos numéricos para México. */
+const formato = {
+    numero: (n, dec = 2) => Number(n ?? 0).toLocaleString('es-MX', { minimumFractionDigits: 0, maximumFractionDigits: dec }),
+    dinero: (n) => Number(n ?? 0).toLocaleString('es-MX', { style: 'currency', currency: 'MXN' }),
+    fecha: (s) => s ? new Date(s.replace(' ', 'T')).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }) : '—',
+};
+
+/** Insignia de estado activo / inactivo. */
+function insigniaEstado(activo) {
+    return Number(activo)
+        ? '<span class="badge text-bg-success-subtle text-success-emphasis">Activo</span>'
+        : '<span class="badge text-bg-secondary">Inactivo</span>';
+}
+
+/** Muestra los errores de validación debajo de cada campo del formulario. */
+function mostrarErrores(form, errores = {}) {
+    form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+    Object.entries(errores).forEach(([campo, mensaje]) => {
+        const input = form.elements[campo];
+        if (!input) return;
+        input.classList.add('is-invalid');
+        let feedback = input.parentElement.querySelector('.invalid-feedback');
+        if (!feedback) {
+            feedback = document.createElement('div');
+            feedback.className = 'invalid-feedback';
+            input.parentElement.appendChild(feedback);
+        }
+        feedback.textContent = mensaje;
+    });
+}
+
+/** Retrasa la ejecución mientras el usuario sigue escribiendo. */
+function debounce(fn, ms = 300) {
+    let t;
+    return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
 }
 
 /** Muestra un aviso flotante (toast) de Bootstrap. */

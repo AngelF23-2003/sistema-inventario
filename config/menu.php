@@ -12,9 +12,9 @@ return [
         'titulo' => 'Inventario',
         'icono' => 'box-seam',
         'hijos' => [
-            ['titulo' => 'Productos',   'ruta' => '/productos',   'permiso' => 'productos.ver',   'listo' => false],
-            ['titulo' => 'Categorías',  'ruta' => '/categorias',  'permiso' => 'categorias.ver',  'listo' => false],
-            ['titulo' => 'Almacenes',   'ruta' => '/almacenes',   'permiso' => 'almacenes.ver',   'listo' => false],
+            ['titulo' => 'Productos',   'ruta' => '/productos',   'permiso' => 'productos.ver',   'listo' => true],
+            ['titulo' => 'Categorías',  'ruta' => '/categorias',  'permiso' => 'categorias.ver',  'listo' => true],
+            ['titulo' => 'Almacenes',   'ruta' => '/almacenes',   'permiso' => 'almacenes.ver',   'listo' => true],
             ['titulo' => 'Existencias', 'ruta' => '/existencias', 'permiso' => 'existencias.ver', 'listo' => false],
         ],
     ],
