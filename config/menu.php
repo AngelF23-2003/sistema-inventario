@@ -25,8 +25,8 @@ return [
         'titulo' => 'Administración',
         'icono' => 'shield-lock',
         'hijos' => [
-            ['titulo' => 'Usuarios', 'ruta' => '/usuarios', 'permiso' => 'usuarios.ver', 'listo' => false],
-            ['titulo' => 'Roles',    'ruta' => '/roles',    'permiso' => 'roles.ver',    'listo' => false],
+            ['titulo' => 'Usuarios', 'ruta' => '/usuarios', 'permiso' => 'usuarios.ver', 'listo' => true],
+            ['titulo' => 'Roles',    'ruta' => '/roles',    'permiso' => 'roles.ver',    'listo' => true],
         ],
     ],
 ];
