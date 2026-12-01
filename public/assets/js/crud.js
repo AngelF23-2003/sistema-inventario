@@ -20,6 +20,8 @@ class Crud {
      * @param {string} [cfg.tituloNuevo] "Nueva categoría"
      * @param {function} [cfg.alEditar]  (registro, form) => void, para campos especiales
      * @param {function} [cfg.alCargar]  (respuesta) => void, después de cada carga del listado
+     * @param {function} [cfg.serializar] (form) => objeto a enviar (p. ej. con listas de casillas)
+     * @param {function} [cfg.alError]    (error) => void, si el servidor rechaza el formulario
      */
     constructor(cfg) {
         this.cfg = cfg;
@@ -119,7 +121,10 @@ class Crud {
         if (registro) {
             Object.entries(registro).forEach(([campo, valor]) => {
                 const input = this.form.elements[campo];
-                if (input && input.type !== 'checkbox' && campo !== 'id') input.value = valor ?? '';
+                // Las listas de casillas (RadioNodeList) se llenan en cfg.alEditar.
+                if (input && !(input instanceof RadioNodeList) && input.type !== 'checkbox' && campo !== 'id') {
+                    input.value = valor ?? '';
+                }
             });
         }
         this.modalEl.querySelector('.modal-title').textContent = registro
@@ -131,7 +136,7 @@ class Crud {
 
     async guardar(e) {
         e.preventDefault();
-        const datos = Object.fromEntries(new FormData(this.form));
+        const datos = this.cfg.serializar ? this.cfg.serializar(this.form) : Object.fromEntries(new FormData(this.form));
         const id = datos.id;
         delete datos.id;
         const boton = this.form.querySelector('[type="submit"]');
@@ -143,6 +148,7 @@ class Crud {
             this.cargar(id ? this.pagina : 1);
         } catch (error) {
             mostrarErrores(this.form, error.datos?.errores);
+            this.cfg.alError?.(error);
             notificar(error.message, 'danger');
         } finally {
             boton.disabled = false;

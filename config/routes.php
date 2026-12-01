@@ -12,6 +12,8 @@ use App\Controllers\MovimientoController;
 use App\Controllers\PerfilController;
 use App\Controllers\PreferenciasController;
 use App\Controllers\RecuperarPasswordController;
+use App\Controllers\RolController;
+use App\Controllers\UsuarioController;
 
 /** @var \App\Core\Router $router */
 
@@ -39,10 +41,13 @@ $router->post('/perfil/password', [PerfilController::class, 'cambiarPassword'], 
 
 // Catálogos (RF-11 a RF-14) -------------------------------------------
 // "eliminar" desactiva el registro (RN-05), por eso usa el permiso *.eliminar.
+// Usuarios y roles (RF-08 a RF-10) usan el mismo esquema de rutas.
 foreach ([
     'categorias' => CategoriaController::class,
     'almacenes' => AlmacenController::class,
     'productos' => ProductoController::class,
+    'usuarios' => UsuarioController::class,
+    'roles' => RolController::class,
 ] as $recurso => $controlador) {
     $router->get("/{$recurso}", [$controlador, 'index'], ['auth', "can:{$recurso}.ver"]);
     $router->get("/api/{$recurso}", [$controlador, 'listar'], ['auth', "can:{$recurso}.ver"]);
