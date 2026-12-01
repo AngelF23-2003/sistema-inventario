@@ -51,6 +51,7 @@ Abre `.env` y llena los datos de correo (`MAIL_…`) y del servidor FTP (`FTP_�
 2. En **Server → Configure → Users**, crea un usuario con contraseña.
 3. En **Mount points**, asigna una carpeta, por ejemplo `C:\ftp-inventario` (créala antes), con permiso de lectura y escritura.
 4. Pon ese usuario y contraseña en `FTP_USERNAME` y `FTP_PASSWORD` del `.env`.
+5. FileZilla Server exige conexión cifrada (TLS) por defecto. Si al entrar a *Archivos* aparece un error de conexión, revisa que el `.env` tenga `FTP_SSL=true`.
 
 ## 5. Probar
 
