@@ -23,9 +23,12 @@
                 </div>
             </div>
 
-            <div class="form-check mb-4">
-                <input class="form-check-input" type="checkbox" id="recordar" name="recordar" value="1">
-                <label class="form-check-label" for="recordar">Recordarme en este equipo</label>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" id="recordar" name="recordar" value="1">
+                    <label class="form-check-label" for="recordar">Recordarme</label>
+                </div>
+                <a href="<?= base_url('recuperar') ?>" class="small">¿Olvidaste tu contraseña?</a>
             </div>
 
             <button class="btn btn-primary w-100" type="submit">

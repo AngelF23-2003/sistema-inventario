@@ -45,6 +45,7 @@ final class PerfilController extends Controller
         // Por seguridad, se cierran las sesiones recordadas en otros dispositivos.
         Auth::olvidarTodosLosDispositivos($usuario->id);
         Session::regenerate();
+        RecuperarPasswordController::avisarCambio($usuario->correo, $usuario->nombre);
 
         Session::flash('success', 'Tu contraseña se cambió correctamente.');
         $this->redirect('/perfil');
