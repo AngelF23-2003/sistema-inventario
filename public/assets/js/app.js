@@ -8,16 +8,18 @@ const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]')?.content ??
  */
 async function api(ruta, opciones = {}) {
     const { body, ...resto } = opciones;
+    // FormData (archivos) se envía tal cual; lo demás, como JSON.
+    const esFormulario = body instanceof FormData;
     const respuesta = await fetch(`${window.APP_URL}/${ruta.replace(/^\//, '')}`, {
         ...resto,
         headers: {
             'Accept': 'application/json',
             'X-Requested-With': 'XMLHttpRequest',
             'X-CSRF-TOKEN': CSRF_TOKEN,
-            ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+            ...(body !== undefined && !esFormulario ? { 'Content-Type': 'application/json' } : {}),
             ...(resto.headers || {}),
         },
-        body: body !== undefined ? JSON.stringify(body) : undefined,
+        body: body === undefined ? undefined : (esFormulario ? body : JSON.stringify(body)),
     });
 
     const datos = await respuesta.json().catch(() => ({}));
@@ -46,7 +48,23 @@ const formato = {
     numero: (n, dec = 2) => Number(n ?? 0).toLocaleString('es-MX', { minimumFractionDigits: 0, maximumFractionDigits: dec }),
     dinero: (n) => Number(n ?? 0).toLocaleString('es-MX', { style: 'currency', currency: 'MXN' }),
     fecha: (s) => s ? new Date(s.replace(' ', 'T')).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }) : '—',
+    bytes: (n) => {
+        n = Number(n ?? 0);
+        if (n < 1024) return `${n} B`;
+        if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+        return `${(n / 1024 / 1024).toFixed(1)} MB`;
+    },
 };
+
+/** Icono de Bootstrap según la extensión del archivo. */
+function iconoArchivo(nombre) {
+    const ext = String(nombre).split('.').pop().toLowerCase();
+    const iconos = { pdf: 'file-earmark-pdf text-danger', xlsx: 'file-earmark-excel text-success', xls: 'file-earmark-excel text-success',
+        csv: 'filetype-csv', docx: 'file-earmark-word text-primary', doc: 'file-earmark-word text-primary', zip: 'file-earmark-zip',
+        jpg: 'file-earmark-image text-info', jpeg: 'file-earmark-image text-info', png: 'file-earmark-image text-info',
+        gif: 'file-earmark-image text-info', webp: 'file-earmark-image text-info', txt: 'file-earmark-text' };
+    return iconos[ext] ?? 'file-earmark';
+}
 
 /** Insignia de estado activo / inactivo. */
 function insigniaEstado(activo) {

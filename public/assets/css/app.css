@@ -43,6 +43,13 @@ body {
     box-shadow: var(--bs-box-shadow) !important;
 }
 
+/* Zona para arrastrar archivos */
+.zona-soltar.arrastrando {
+    outline: 3px dashed var(--bs-primary);
+    outline-offset: -6px;
+    background: var(--bs-primary-bg-subtle);
+}
+
 /* Pantalla de inicio de sesión */
 .auth-fondo {
     min-height: 100vh;
