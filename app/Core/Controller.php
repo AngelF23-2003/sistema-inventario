@@ -9,7 +9,7 @@ namespace App\Core;
  */
 class Controller
 {
-    /** Muestra una vista dentro del layout principal. */
+    /** Muestra una vista dentro de un layout. */
     public function view(string $view, array $data = [], string $layout = 'layouts/main'): void
     {
         $file = dirname(__DIR__) . '/Views/' . $view . '.php';
@@ -26,16 +26,21 @@ class Controller
     }
 
     /** Respuesta JSON para las peticiones Fetch/AJAX. */
-    protected function json(mixed $data, int $status = 200): void
+    protected function json(mixed $data, int $status = 200): never
     {
-        http_response_code($status);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($data, JSON_UNESCAPED_UNICODE);
+        Response::json($data, $status);
     }
 
     protected function redirect(string $path): never
     {
-        header('Location: ' . base_url($path));
-        exit;
+        Response::redirect($path);
+    }
+
+    /** Regresa al formulario con un mensaje de error y lo que el usuario escribió. */
+    protected function backWithError(string $mensaje, array $old = []): never
+    {
+        Session::flash('danger', $mensaje);
+        Session::flash('old', $old);
+        Response::back();
     }
 }
