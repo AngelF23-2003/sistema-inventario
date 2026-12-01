@@ -378,14 +378,17 @@ sequenceDiagram
 
 Cada módulo se trabaja en su propia rama `feature/…`, se une a `develop` con un pull request y, al final, `develop` se une a `main`.
 
-| # | Issue | Rama |
-|---|---|---|
-| 1 | Análisis y diseño (este documento y la base de datos) | `feature/analisis-diseno` |
-| 2 | Autenticación, sesiones, cookies y permisos | `feature/autenticacion` |
-| 3 | Recuperación y cambio de contraseña por correo | `feature/recuperar-contrasena` |
-| 4 | CRUD de roles y usuarios | `feature/usuarios-roles` |
-| 5 | CRUD de categorías, almacenes y productos | `feature/catalogos` |
-| 6 | Movimientos y existencias | `feature/movimientos` |
-| 7 | Archivos y carpetas por FTP | `feature/ftp` |
-| 8 | Reportes Excel, PDF y CSV | `feature/reportes` |
-| 9 | Publicación en el servidor web | `feature/despliegue` |
+| # | Issue | Rama | Requisitos |
+|---|---|---|---|
+| 1 | Análisis y diseño (este documento y la base de datos) | `feature/analisis-diseno` | — |
+| 2 | Autenticación, sesiones, cookies y permisos | `feature/autenticacion` | RF-01 a RF-03, RF-05 a RF-07 |
+| 3 | Recuperación y cambio de contraseña por correo | `feature/recuperar-contrasena` | RF-04 |
+| 4 | CRUD de categorías, almacenes y productos | `feature/catalogos` | RF-11 a RF-14 |
+| 5 | Movimientos y existencias | `feature/movimientos` | RF-15 a RF-20 |
+| 6 | CRUD de roles y usuarios | `feature/usuarios-roles` | RF-08 a RF-10 |
+| 7 | Reportes Excel, PDF y CSV | `feature/reportes` | RF-24 |
+| 8 | Archivos y carpetas por FTP | `feature/ftp` | RF-21 a RF-23 |
+| 9 | Publicación en el servidor web | `feature/despliegue` | RNF-09 |
+
+Además de las capas de la sección 1, la lógica de negocio que involucra varias tablas vive en `app/Services`
+(`MovimientoService` aplica RN-01 a RN-04 y RN-09; `ReporteService` define los reportes).

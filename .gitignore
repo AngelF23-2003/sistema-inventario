@@ -1,6 +1,9 @@
 # Dependencias (se reinstalan con: composer install)
 /vendor/
 
+# Paquetes para publicar (scripts/empaquetar.ps1)
+/dist/
+
 # Variables de entorno con contraseñas
 .env
 
