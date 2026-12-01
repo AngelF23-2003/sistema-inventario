@@ -34,6 +34,15 @@ body {
     font-size: 1.4rem;
 }
 
+/* Tarjetas del panel que funcionan como enlace */
+.tarjeta-enlace {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.tarjeta-enlace:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--bs-box-shadow) !important;
+}
+
 /* Pantalla de inicio de sesión */
 .auth-fondo {
     min-height: 100vh;

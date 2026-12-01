@@ -19,6 +19,7 @@ class Crud {
      * @param {string} [cfg.nombre]      "categoría", para el título "Editar categoría"
      * @param {string} [cfg.tituloNuevo] "Nueva categoría"
      * @param {function} [cfg.alEditar]  (registro, form) => void, para campos especiales
+     * @param {function} [cfg.alCargar]  (respuesta) => void, después de cada carga del listado
      */
     constructor(cfg) {
         this.cfg = cfg;
@@ -62,6 +63,7 @@ class Crud {
                 ? r.datos.map(d => this.cfg.fila(d)).join('')
                 : `<tr><td colspan="${this.cfg.columnas}" class="text-center text-secondary py-4">No hay registros que coincidan.</td></tr>`;
             this.dibujarPaginacion(r);
+            this.cfg.alCargar?.(r);
         } catch (error) {
             this.tbody.innerHTML = `<tr><td colspan="${this.cfg.columnas}" class="text-danger">${escapeHtml(error.message)}</td></tr>`;
         }

@@ -7,6 +7,8 @@ use App\Controllers\AuthController;
 use App\Controllers\CategoriaController;
 use App\Controllers\ProductoController;
 use App\Controllers\DashboardController;
+use App\Controllers\ExistenciaController;
+use App\Controllers\MovimientoController;
 use App\Controllers\PerfilController;
 use App\Controllers\PreferenciasController;
 use App\Controllers\RecuperarPasswordController;
@@ -53,6 +55,17 @@ foreach ([
     $router->post("/api/{$recurso}/{id}", [$controlador, 'actualizar'], ['auth', "can:{$recurso}.editar"]);
     $router->post("/api/{$recurso}/{id}/estado", [$controlador, 'estado'], ['auth', "can:{$recurso}.eliminar"]);
 }
+
+// Existencias y movimientos (RF-15 a RF-20) ---------------------------
+$router->get('/existencias', [ExistenciaController::class, 'index'], ['auth', 'can:existencias.ver']);
+$router->get('/api/existencias', [ExistenciaController::class, 'listar'], ['auth', 'can:existencias.ver']);
+
+$router->get('/movimientos', [MovimientoController::class, 'index'], ['auth', 'can:movimientos.ver']);
+$router->get('/movimientos/nuevo', [MovimientoController::class, 'nuevo'], ['auth']); // valida el permiso por tipo
+$router->get('/api/movimientos', [MovimientoController::class, 'listar'], ['auth', 'can:movimientos.ver']);
+$router->get('/api/movimientos/{id}', [MovimientoController::class, 'mostrar'], ['auth', 'can:movimientos.ver']);
+$router->post('/api/movimientos', [MovimientoController::class, 'guardar'], ['auth']); // valida el permiso por tipo
+$router->post('/api/movimientos/{id}/cancelar', [MovimientoController::class, 'cancelar'], ['auth', 'can:movimientos.cancelar']);
 
 // Preferencias y cookies ---------------------------------------------
 $router->get('/preferencias', [PreferenciasController::class, 'index'], ['auth']);

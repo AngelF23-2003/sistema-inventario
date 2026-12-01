@@ -12,9 +12,12 @@ final class DashboardController extends Controller
 {
     public function index(): void
     {
+        $dao = new DashboardDAO();
         $this->view('dashboard/index', [
             'title' => 'Panel',
-            'totales' => (new DashboardDAO())->totales(),
+            'totales' => $dao->totales(),
+            'bajoMinimo' => can('existencias.ver') ? $dao->bajoMinimo() : [],
+            'recientes' => can('movimientos.ver') ? (new \App\DAO\MovimientoDAO())->recientes(6) : [],
         ]);
     }
 
