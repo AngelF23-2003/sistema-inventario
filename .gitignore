@@ -1,0 +1,18 @@
+# Dependencias (se reinstalan con: composer install)
+/vendor/
+
+# Variables de entorno con contraseñas
+.env
+
+# Archivos generados por el sistema
+/storage/logs/*
+/storage/tmp/*
+!/storage/logs/.gitkeep
+!/storage/tmp/.gitkeep
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,7 @@
+Options -Indexes
+RewriteEngine On
+
+# Si el archivo o carpeta existe (css, js, imágenes), se sirve directo.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

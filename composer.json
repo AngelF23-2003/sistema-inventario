@@ -1,0 +1,28 @@
+{
+    "name": "angelf23/sistema-inventario",
+    "description": "Sistema web de gestión de inventario y movimientos operativos (MVC / N-Capas)",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "ext-ftp": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "dompdf/dompdf": "^3.1",
+        "phpmailer/phpmailer": "^7.3",
+        "phpoffice/phpspreadsheet": "^5.12",
+        "vlucas/phpdotenv": "^5.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/Helpers/functions.php"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
+}

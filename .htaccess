@@ -1,0 +1,7 @@
+Options -Indexes
+RewriteEngine On
+
+# Todo se redirige a la carpeta public/. Así nadie puede abrir
+# .env, vendor/, app/ ni config/ desde el navegador.
+RewriteRule ^$ public/ [L]
+RewriteRule ^((?!public/).*)$ public/$1 [L,NC]
