@@ -9,7 +9,7 @@ namespace App\Core;
  */
 class Controller
 {
-    /** Muestra una vista dentro del layout principal. */
+    /** Muestra una vista dentro de un layout. */
     public function view(string $view, array $data = [], string $layout = 'layouts/main'): void
     {
         $file = dirname(__DIR__) . '/Views/' . $view . '.php';
@@ -26,16 +26,43 @@ class Controller
     }
 
     /** Respuesta JSON para las peticiones Fetch/AJAX. */
-    protected function json(mixed $data, int $status = 200): void
+    protected function json(mixed $data, int $status = 200): never
     {
-        http_response_code($status);
-        header('Content-Type: application/json; charset=utf-8');
-        echo json_encode($data, JSON_UNESCAPED_UNICODE);
+        Response::json($data, $status);
     }
 
     protected function redirect(string $path): never
     {
-        header('Location: ' . base_url($path));
-        exit;
+        Response::redirect($path);
+    }
+
+    /**
+     * Valida los datos; si hay errores responde 422 con el detalle por campo
+     * (el JavaScript los muestra debajo de cada campo del formulario).
+     */
+    protected function validar(array $datos, array $reglas): void
+    {
+        $errores = \App\Helpers\Validator::validar($datos, $reglas);
+        if ($errores) {
+            $this->json(['error' => 'Revisa los datos marcados.', 'errores' => $errores], 422);
+        }
+    }
+
+    /** Página y registros por página de la petición (por defecto, la cookie de preferencias). */
+    protected function paginacion(): array
+    {
+        $porPagina = Request::int('por_pagina', \App\Controllers\PreferenciasController::porPagina());
+        if (!in_array($porPagina, \App\Controllers\PreferenciasController::POR_PAGINA, true)) {
+            $porPagina = \App\Controllers\PreferenciasController::porPagina();
+        }
+        return [max(1, Request::int('pagina', 1)), $porPagina];
+    }
+
+    /** Regresa al formulario con un mensaje de error y lo que el usuario escribió. */
+    protected function backWithError(string $mensaje, array $old = []): never
+    {
+        Session::flash('danger', $mensaje);
+        Session::flash('old', $old);
+        Response::back();
     }
 }

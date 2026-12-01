@@ -6,21 +6,28 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Core\Database;
+use App\DAO\DashboardDAO;
 
-final class HomeController extends Controller
+final class DashboardController extends Controller
 {
     public function index(): void
     {
-        $this->view('home/index', ['title' => 'Inicio']);
+        $dao = new DashboardDAO();
+        $this->view('dashboard/index', [
+            'title' => 'Panel',
+            'totales' => $dao->totales(),
+            'bajoMinimo' => can('existencias.ver') ? $dao->bajoMinimo() : [],
+            'recientes' => can('movimientos.ver') ? (new \App\DAO\MovimientoDAO())->recientes(6) : [],
+        ]);
     }
 
-    /** Endpoint de prueba para Fetch: confirma que PHP y MySQL responden. */
-    public function status(): void
+    /** Estado del servidor (útil al instalar en otra computadora). Solo administradores. */
+    public function estado(): void
     {
         try {
             $version = Database::connection()->query('SELECT VERSION()')->fetchColumn();
             $db = ['ok' => true, 'version' => $version];
-        } catch (\PDOException $e) {
+        } catch (\PDOException) {
             $db = ['ok' => false, 'error' => 'No se pudo conectar a la base de datos.'];
         }
 

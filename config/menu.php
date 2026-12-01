@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Menú principal. Cada opción se muestra solo si el usuario tiene el permiso.
+ * 'listo' => false marca los módulos que todavía no se construyen.
+ */
+return [
+    ['titulo' => 'Panel', 'icono' => 'speedometer2', 'ruta' => '/', 'permiso' => null, 'listo' => true],
+    [
+        'titulo' => 'Inventario',
+        'icono' => 'box-seam',
+        'hijos' => [
+            ['titulo' => 'Productos',   'ruta' => '/productos',   'permiso' => 'productos.ver',   'listo' => true],
+            ['titulo' => 'Categorías',  'ruta' => '/categorias',  'permiso' => 'categorias.ver',  'listo' => true],
+            ['titulo' => 'Almacenes',   'ruta' => '/almacenes',   'permiso' => 'almacenes.ver',   'listo' => true],
+            ['titulo' => 'Existencias', 'ruta' => '/existencias', 'permiso' => 'existencias.ver', 'listo' => true],
+        ],
+    ],
+    ['titulo' => 'Movimientos', 'icono' => 'arrow-left-right', 'ruta' => '/movimientos', 'permiso' => 'movimientos.ver', 'listo' => true],
+    ['titulo' => 'Reportes', 'icono' => 'file-earmark-bar-graph', 'ruta' => '/reportes', 'permiso' => 'reportes.exportar', 'listo' => true],
+    ['titulo' => 'Archivos', 'icono' => 'folder2-open', 'ruta' => '/archivos', 'permiso' => 'archivos.ver', 'listo' => true],
+    [
+        'titulo' => 'Administración',
+        'icono' => 'shield-lock',
+        'hijos' => [
+            ['titulo' => 'Usuarios', 'ruta' => '/usuarios', 'permiso' => 'usuarios.ver', 'listo' => true],
+            ['titulo' => 'Roles',    'ruta' => '/roles',    'permiso' => 'roles.ver',    'listo' => true],
+        ],
+    ],
+];
