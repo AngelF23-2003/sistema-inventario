@@ -20,6 +20,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# PowerShell 5.1 manda el texto a los programas externos en ASCII y los acentos llegarían como "?".
+$OutputEncoding = New-Object System.Text.UTF8Encoding $false
 $raiz  = Split-Path -Parent $PSScriptRoot
 $php   = Join-Path $Xampp 'php\php.exe'
 $mysql = Join-Path $Xampp 'mysql\bin\mysql.exe'
