@@ -9,6 +9,7 @@ on:
 
 jobs:
   verificar:
+    name: Sintaxis y dependencias
     runs-on: ubuntu-latest
 
     steps:
@@ -29,3 +30,44 @@ jobs:
 
       - name: Revisar sintaxis de PHP
         run: find app config public -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  base-de-datos:
+    name: Scripts de la base de datos
+    runs-on: ubuntu-latest
+
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: raiz
+          MARIADB_DATABASE: sistema_inventario
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Importar schema.sql, seed.sql y demo.sql
+        run: |
+          for archivo in schema seed demo; do
+            echo "Importando $archivo.sql"
+            mysql -h 127.0.0.1 -u root -praiz --default-character-set=utf8mb4 sistema_inventario < database/$archivo.sql
+          done
+
+      - name: Comprobar datos iniciales y restricciones
+        run: |
+          q() { mysql -h 127.0.0.1 -u root -praiz -N sistema_inventario -e "$1"; }
+          test "$(q 'SELECT COUNT(*) FROM roles')" -eq 3
+          test "$(q 'SELECT COUNT(*) FROM rol_permiso WHERE rol_id = 1')" -eq "$(q 'SELECT COUNT(*) FROM permisos')"
+          test "$(q 'SELECT COUNT(*) FROM productos')" -gt 0
+          # Las restricciones CHECK deben rechazar datos inválidos (RN-01 y RN-02).
+          if q "INSERT INTO existencias (producto_id, almacen_id, cantidad) VALUES (1, 1, -1)"; then
+            echo "ERROR: se aceptó una existencia negativa"; exit 1
+          fi
+          if q "INSERT INTO movimientos (folio, tipo, almacen_origen_id, almacen_destino_id, usuario_id) VALUES ('X', 'TRANSFERENCIA', 1, 1, 1)"; then
+            echo "ERROR: se aceptó una transferencia al mismo almacén"; exit 1
+          fi
+          echo "Base de datos correcta"
