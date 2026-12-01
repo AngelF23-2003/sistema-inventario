@@ -27,13 +27,23 @@ public/         Único punto de entrada (index.php) y archivos estáticos
 storage/        Logs y archivos temporales
 ```
 
-## Instalación local (XAMPP)
+## Documentación
 
-1. Clonar el repositorio dentro de `C:\xampp\htdocs\`.
-2. Ejecutar `composer install`.
-3. Copiar `.env.example` como `.env` y llenar los valores.
-4. Crear la base de datos `sistema_inventario` e importar `database/schema.sql`.
-5. Abrir http://localhost/sistema-inventario
+- [Análisis y diseño](docs/analisis-y-diseno.md): requisitos, roles y permisos, modelo entidad-relación y diagramas.
+- [Instalar en otra computadora](docs/instalacion.md)
+
+## Instalación rápida (XAMPP)
+
+Con Apache y MySQL encendidos:
+
+```powershell
+cd C:\xampp\htdocs
+git clone https://github.com/AngelF23-2003/sistema-inventario.git
+cd sistema-inventario
+powershell -ExecutionPolicy Bypass -File scripts\instalar.ps1 -ConDemo
+```
+
+Después abre http://localhost/sistema-inventario. Usuario inicial: `admin@inventario.local` / `Admin123*` (cámbiala al entrar).
 
 ## Flujo de trabajo en Git
 
