@@ -69,7 +69,8 @@
 </div>
 
 <!-- Detalle del movimiento -->
-<div class="modal fade" id="modal-detalle" tabindex="-1" aria-labelledby="titulo-detalle" aria-hidden="true">
+<div class="modal fade" id="modal-detalle" tabindex="-1" aria-labelledby="titulo-detalle" aria-hidden="true"
+     data-subir="<?= can('archivos.subir') ? 1 : 0 ?>" data-descargar="<?= can('archivos.descargar') ? 1 : 0 ?>" data-eliminar="<?= can('archivos.eliminar') ? 1 : 0 ?>">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">

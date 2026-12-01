@@ -25,7 +25,7 @@ final class MovimientoController extends Controller
             'porPagina' => PreferenciasController::porPagina(),
             'almacenes' => (new AlmacenDAO())->opciones(),
             'tiposPermitidos' => self::tiposPermitidos(),
-            'scripts' => ['crud.js', 'movimientos.js'],
+            'scripts' => ['crud.js', 'evidencias.js', 'movimientos.js'],
         ]);
     }
 

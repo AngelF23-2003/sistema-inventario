@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Controllers\AlmacenController;
+use App\Controllers\ArchivoController;
+use App\Controllers\EvidenciaController;
 use App\Controllers\AuthController;
 use App\Controllers\CategoriaController;
 use App\Controllers\ProductoController;
@@ -72,6 +74,21 @@ $router->get('/api/movimientos', [MovimientoController::class, 'listar'], ['auth
 $router->get('/api/movimientos/{id}', [MovimientoController::class, 'mostrar'], ['auth', 'can:movimientos.ver']);
 $router->post('/api/movimientos', [MovimientoController::class, 'guardar'], ['auth']); // valida el permiso por tipo
 $router->post('/api/movimientos/{id}/cancelar', [MovimientoController::class, 'cancelar'], ['auth', 'can:movimientos.cancelar']);
+
+// Archivos por FTP (RF-21, RF-22) --------------------------------------
+$router->get('/archivos', [ArchivoController::class, 'index'], ['auth', 'can:archivos.ver']);
+$router->get('/api/archivos', [ArchivoController::class, 'listar'], ['auth', 'can:archivos.ver']);
+$router->get('/archivos/descargar', [ArchivoController::class, 'descargar'], ['auth', 'can:archivos.descargar']);
+$router->post('/api/archivos/subir', [ArchivoController::class, 'subir'], ['auth', 'can:archivos.subir']);
+$router->post('/api/archivos/eliminar', [ArchivoController::class, 'eliminar'], ['auth', 'can:archivos.eliminar']);
+$router->post('/api/archivos/carpeta', [ArchivoController::class, 'crearCarpeta'], ['auth', 'can:carpetas.crear']);
+$router->post('/api/archivos/carpeta/eliminar', [ArchivoController::class, 'eliminarCarpeta'], ['auth', 'can:carpetas.eliminar']);
+
+// Evidencias de movimientos (RF-23)
+$router->get('/api/movimientos/{id}/evidencias', [EvidenciaController::class, 'listar'], ['auth', 'can:movimientos.ver']);
+$router->post('/api/movimientos/{id}/evidencias', [EvidenciaController::class, 'subir'], ['auth', 'can:archivos.subir']);
+$router->get('/evidencias/{id}/descargar', [EvidenciaController::class, 'descargar'], ['auth', 'can:archivos.descargar']);
+$router->post('/api/evidencias/{id}/eliminar', [EvidenciaController::class, 'eliminar'], ['auth', 'can:archivos.eliminar']);
 
 // Reportes (RF-24) -----------------------------------------------------
 $router->get('/reportes', [ReporteController::class, 'index'], ['auth', 'can:reportes.exportar']);
