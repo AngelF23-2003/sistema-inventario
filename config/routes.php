@@ -6,6 +6,7 @@ use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
 use App\Controllers\PerfilController;
 use App\Controllers\PreferenciasController;
+use App\Controllers\RecuperarPasswordController;
 
 /** @var \App\Core\Router $router */
 
@@ -16,6 +17,12 @@ use App\Controllers\PreferenciasController;
 $router->get('/login', [AuthController::class, 'showLogin'], ['guest']);
 $router->post('/login', [AuthController::class, 'login'], ['guest']);
 $router->post('/logout', [AuthController::class, 'logout'], ['auth']);
+
+// Recuperación de contraseña por correo --------------------------------
+$router->get('/recuperar', [RecuperarPasswordController::class, 'showSolicitar'], ['guest']);
+$router->post('/recuperar', [RecuperarPasswordController::class, 'solicitar'], ['guest']);
+$router->get('/restablecer/{token}', [RecuperarPasswordController::class, 'showRestablecer'], ['guest']);
+$router->post('/restablecer/{token}', [RecuperarPasswordController::class, 'restablecer'], ['guest']);
 
 // Panel ---------------------------------------------------------------
 $router->get('/', [DashboardController::class, 'index'], ['auth']);
