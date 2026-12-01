@@ -1,5 +1,6 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h1 class="h3 mb-0">Existencias</h1>
+    <?php if (can('reportes.exportar')) { $reporte = 'existencias'; require dirname(__DIR__) . '/partials/exportar.php'; } ?>
 </div>
 
 <div class="row g-3 mb-3">

@@ -2,6 +2,7 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
     <h1 class="h3 mb-0">Movimientos</h1>
     <div class="d-flex gap-2">
+        <?php if (can('reportes.exportar')) { $reporte = 'movimientos'; require dirname(__DIR__) . '/partials/exportar.php'; } ?>
         <?php if ($tiposPermitidos): ?>
         <div class="dropdown">
             <button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
