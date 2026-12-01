@@ -15,10 +15,10 @@ return [
             ['titulo' => 'Productos',   'ruta' => '/productos',   'permiso' => 'productos.ver',   'listo' => true],
             ['titulo' => 'Categorías',  'ruta' => '/categorias',  'permiso' => 'categorias.ver',  'listo' => true],
             ['titulo' => 'Almacenes',   'ruta' => '/almacenes',   'permiso' => 'almacenes.ver',   'listo' => true],
-            ['titulo' => 'Existencias', 'ruta' => '/existencias', 'permiso' => 'existencias.ver', 'listo' => false],
+            ['titulo' => 'Existencias', 'ruta' => '/existencias', 'permiso' => 'existencias.ver', 'listo' => true],
         ],
     ],
-    ['titulo' => 'Movimientos', 'icono' => 'arrow-left-right', 'ruta' => '/movimientos', 'permiso' => 'movimientos.ver', 'listo' => false],
+    ['titulo' => 'Movimientos', 'icono' => 'arrow-left-right', 'ruta' => '/movimientos', 'permiso' => 'movimientos.ver', 'listo' => true],
     ['titulo' => 'Reportes', 'icono' => 'file-earmark-bar-graph', 'ruta' => '/reportes', 'permiso' => 'reportes.exportar', 'listo' => false],
     ['titulo' => 'Archivos', 'icono' => 'folder2-open', 'ruta' => '/archivos', 'permiso' => 'archivos.ver', 'listo' => false],
     [
