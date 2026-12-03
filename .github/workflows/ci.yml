@@ -9,8 +9,12 @@ on:
 
 jobs:
   verificar:
-    name: Sintaxis y dependencias
+    name: Sintaxis y dependencias (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # 8.2 es la versión mínima (la que trae el instalador de XAMPP) y 8.5 la de desarrollo.
+        php: ['8.2', '8.5']
 
     steps:
       - name: Descargar el código
@@ -19,7 +23,7 @@ jobs:
       - name: Instalar PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: ${{ matrix.php }}
           extensions: pdo_mysql, ftp, gd, zip, intl, mbstring
 
       - name: Validar composer.json
@@ -29,7 +33,7 @@ jobs:
         run: composer install --no-interaction --no-progress --prefer-dist
 
       - name: Revisar sintaxis de PHP
-        run: find app config public -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find app config public scripts -name '*.php' -print0 | xargs -0 -n1 php -l
 
   base-de-datos:
     name: Scripts de la base de datos
