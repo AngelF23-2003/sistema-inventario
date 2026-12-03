@@ -5,7 +5,8 @@
 .DESCRIPTION
     1. Instala las librerías con Composer.
     2. Crea el archivo .env a partir de .env.example (si no existe).
-    3. Crea la base de datos e importa schema.sql y seed.sql (y demo.sql con -ConDemo).
+    3. Crea la base de datos e importa schema.sql y seed.sql.
+       Con -ConDemo agrega demo.sql y registra movimientos de ejemplo (scripts\movimientos-demo.php).
 
     Si la base de datos ya tiene tablas, no la toca, a menos que uses -Reinstalar.
 
@@ -20,6 +21,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# PowerShell 5.1 manda el texto a los programas externos en ASCII y los acentos llegarían como "?".
+$OutputEncoding = New-Object System.Text.UTF8Encoding $false
 $raiz  = Split-Path -Parent $PSScriptRoot
 $php   = Join-Path $Xampp 'php\php.exe'
 $mysql = Join-Path $Xampp 'mysql\bin\mysql.exe'
@@ -61,6 +64,11 @@ if ([int] $tablas -gt 0 -and -not $Reinstalar) {
         Get-Content (Join-Path $raiz "database\$sql") -Raw -Encoding UTF8 |
             & $mysql -h 127.0.0.1 -u root --default-character-set=utf8mb4 $BaseDatos
         if ($LASTEXITCODE -ne 0) { throw "Falló la importación de $sql." }
+    }
+    if ($ConDemo) {
+        Write-Host 'Registrando movimientos de ejemplo'
+        & $php (Join-Path $raiz 'scripts\movimientos-demo.php') "--base=$BaseDatos"
+        if ($LASTEXITCODE -ne 0) { throw 'Fallaron los movimientos de ejemplo.' }
     }
 }
 

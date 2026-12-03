@@ -7,6 +7,9 @@
 # Variables de entorno con contraseñas
 .env
 
+# Respaldos de la base de datos (docs/instalacion.md)
+/respaldo.sql
+
 # Archivos generados por el sistema
 /storage/logs/*
 /storage/tmp/*

@@ -40,7 +40,7 @@ config/         Rutas y menú
 database/       schema.sql, seed.sql y demo.sql
 docs/           Análisis y diseño, instalación y publicación
 public/         Único punto de entrada (index.php) y archivos estáticos
-scripts/        instalar.ps1 y empaquetar.ps1
+scripts/        instalar.ps1, movimientos-demo.php y empaquetar.ps1
 storage/        Logs y archivos temporales
 ```
 
@@ -61,7 +61,7 @@ cd sistema-inventario
 powershell -ExecutionPolicy Bypass -File scripts\instalar.ps1 -ConDemo
 ```
 
-Después abre http://localhost/sistema-inventario. Usuario inicial: `admin@inventario.local` / `Admin123*` (cámbiala al entrar).
+`-ConDemo` agrega categorías, almacenes, productos y 11 movimientos de ejemplo. Después abre http://localhost/sistema-inventario. Usuario inicial: `admin@inventario.local` / `Admin123*` (cámbiala al entrar).
 
 ## Flujo de trabajo en Git
 
