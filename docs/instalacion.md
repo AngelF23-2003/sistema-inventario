@@ -10,7 +10,7 @@ Tiempo aproximado: 45 minutos, casi todo en descargas. **Necesitas internet** pa
 |---|---|
 | Todo el código | `vendor/`: se reinstala con `composer install` (lo hace el script) |
 | Estructura de la base de datos (`database/schema.sql`) | `.env`: contraseñas de correo y FTP (cópialo en una USB, paso 4) |
-| Datos iniciales y de ejemplo (`seed.sql`, `demo.sql`) | Los **datos** capturados en la base de datos (opcional, [apartado final](#llevar-los-datos-capturados)) |
+| Datos iniciales y de ejemplo (`seed.sql`, `demo.sql`, `scripts/movimientos-demo.php`) | Los **datos** capturados en la base de datos (opcional, [apartado final](#llevar-los-datos-capturados)) |
 | Documentación | Los archivos subidos al servidor FTP |
 
 ## Antes de empezar: en la computadora de escritorio
@@ -60,9 +60,14 @@ cd sistema-inventario
 powershell -ExecutionPolicy Bypass -File scripts\instalar.ps1 -ConDemo
 ```
 
-El script instala las librerías, crea el `.env` y la base de datos con los datos iniciales y los productos de ejemplo. Quita `-ConDemo` si no quieres los productos de ejemplo.
+El script instala las librerías, crea el `.env` y la base de datos con los datos iniciales. Con `-ConDemo` agrega además los datos de ejemplo:
 
-**Comprobación:** el script termina con `==> Listo` y http://localhost/sistema-inventario muestra la pantalla de inicio de sesión.
+- 4 categorías, 3 almacenes (Central, Norte y Sur) y 9 productos;
+- 11 movimientos repartidos en los 12 días anteriores a la instalación: 5 entradas, 4 salidas y 2 transferencias. Una de las entradas aparece **cancelada**, y 5 productos quedan **por debajo del mínimo** en algún almacén, para que se vean las alertas.
+
+Los movimientos se registran con las mismas reglas que la pantalla: folios consecutivos y existencias que nunca quedan negativas. Quita `-ConDemo` si quieres empezar sin datos de ejemplo.
+
+**Comprobación:** el script muestra los folios `ENT-000001` a `SAL-000004`, termina con `==> Listo`, y http://localhost/sistema-inventario muestra la pantalla de inicio de sesión.
 
 ## 4. Poner el `.env` con tus contraseñas
 
@@ -135,6 +140,7 @@ Haz este recorrido para confirmar que todo funciona antes de la presentación:
 | La página se ve sin diseño | No hay internet (ver *El día de la presentación*). |
 | *Archivos* muestra un error de conexión o de inicio de sesión FTP | Revisa que `FTP_USERNAME` y `FTP_PASSWORD` coincidan con FileZilla y que `FTP_SSL=true`. |
 | No llega el correo de recuperación | Revisa `MAIL_PASSWORD` (16 letras, sin espacios) y la carpeta de spam. Mientras tanto, con `MAIL_MAILER=log` los correos se guardan en `storage/logs/correos`. |
+| Instalé sin `-ConDemo` y ahora quiero los datos de ejemplo | Reinstala con la fila siguiente. Si ya tienes los productos de ejemplo pero ningún movimiento, basta con `C:\xampp\php\php.exe scripts\movimientos-demo.php`. |
 | Quiero empezar la base de datos de cero | `powershell -ExecutionPolicy Bypass -File scripts\instalar.ps1 -ConDemo -Reinstalar` (**borra** todos los datos). |
 
 ## Llevar los datos capturados
